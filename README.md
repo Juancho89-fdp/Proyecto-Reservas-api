@@ -2,9 +2,15 @@
 
 Proyecto Final — **Modelos de Programacion Orientada a Objetos (MPOO)**  
 Facultad de Ingenieria, UNAM
+Guerrero Hernandez Juan Carlos.
+
+## Contexto del proyecto
+La idea original del proyecto era un videojuego, planeado para un equipo. Mis dos compañeros dejaron de participar y, al quedarme solo y con poco tiempo, opté por un proyecto mucho menos ambicioso: esta API de reservas. Por eso lo desarrollo y presento de forma individual y el historial de commits es de una sola cuenta.
+
+La realidad es que debido a limitaciones en tiempo y carga de trabajo usé Gemini (IA generativa) como apoyo para generar el código base. Yo lo revisé, lo desplegué y lo probé.
 
 ## 1. Descripcion
-API REST desarrollada en **Java 25** y **Spring Boot 4.0.0** para gestionar la reserva de laboratorios, cubiculos y salas academicas. Implementa un modelo de dominio rico con validacion de invariantes, control de limites por rol de usuario, prevencion de solapamiento de horarios y transiciones de estado (`PENDIENTE` -> `CONFIRMADA` -> `FINALIZADA` / `CANCELADA`).
+API REST desarrollada en **Java 25** y **Spring Boot 4.0.0** para gestionar la reserva de laboratorios, cubiculos y salas academicas. Se implementa un modelo de dominio rico con validacion de invariantes, control de limites por rol de usuario, prevencion de solapamiento de horarios y transiciones de estado (`PENDIENTE` -> `CONFIRMADA` -> `FINALIZADA` / `CANCELADA`).
 
 ## 2. Tecnologias y Versiones
 - **Java:** 25 (Eclipse Temurin)
@@ -54,3 +60,13 @@ La API estara disponible en `http://localhost:8080`.
   "motivo": "Practica de circuitos digitales"
 }
 ```
+
+## Reglas de negocio
+- Una reserva dura mínimo 30 minutos y máximo 4 horas; el fin debe ser posterior al inicio.
+- No se permiten empalmes de horario en una misma sala.
+- Los asistentes no pueden exceder la capacidad máxima de la sala.
+- Cuota de reservas activas por rol: ESTUDIANTE 2, PROFESOR 5, ADMINISTRADOR 10.
+- Estados de la reserva: PENDIENTE → CONFIRMADA → FINALIZADA, o CANCELADA (cancelar libera la cuota).
+
+## Limitaciones
+La persistencia es en memoria, así que los datos se reinician al reiniciar la aplicación (en la capa gratuita de Render, también cuando el servicio se suspende por inactividad).
