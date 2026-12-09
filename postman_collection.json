@@ -1,78 +1,276 @@
 {
   "info": {
+    "_postman_id": "31547597-2ecc-4d73-b09e-80e53b135d2a",
     "name": "Reservas API - Proyecto Final MPOO",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60801889",
+    "_collection_link": "https://go.postman.co/collection/60801889-31547597-2ecc-4d73-b09e-80e53b135d2a?source=collection_link"
   },
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://localhost:8080"
-    }
-  ],
   "item": [
     {
       "name": "1. Health Check",
       "request": {
         "method": "GET",
-        "url": "{{baseUrl}}/api/health"
-      }
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        }
+      },
+      "response": []
     },
     {
       "name": "2. Listar Usuarios Precargados",
       "request": {
         "method": "GET",
-        "url": "{{baseUrl}}/api/usuarios"
-      }
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/usuarios",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "usuarios"
+          ]
+        }
+      },
+      "response": []
     },
     {
       "name": "3. Registrar Nuevo Usuario",
       "request": {
         "method": "POST",
-        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"nombre\": \"Ana Sofia Martinez\",\n  \"correo\": \"ana.martinez@ingenieria.unam.edu\",\n  \"matricula\": \"320987654\",\n  \"rol\": \"ESTUDIANTE\"\n}"
         },
-        "url": "{{baseUrl}}/api/usuarios"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/api/usuarios",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "usuarios"
+          ]
+        }
+      },
+      "response": []
     },
     {
       "name": "4. Listar Salas Precargadas",
       "request": {
         "method": "GET",
-        "url": "{{baseUrl}}/api/salas"
-      }
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/salas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "salas"
+          ]
+        }
+      },
+      "response": []
     },
     {
       "name": "5. Consultar Disponibilidad",
       "request": {
         "method": "GET",
-        "url": "{{baseUrl}}/api/reservas/disponibilidad?salaId=sala-01&inicio=2026-12-10T10:00:00&fin=2026-12-10T12:00:00"
-      }
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reservas/disponibilidad?salaId=sala-01&inicio=2026-12-10T10:00:00&fin=2026-12-10T12:00:00",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reservas",
+            "disponibilidad"
+          ],
+          "query": [
+            {
+              "key": "salaId",
+              "value": "sala-01"
+            },
+            {
+              "key": "inicio",
+              "value": "2026-12-10T10:00:00"
+            },
+            {
+              "key": "fin",
+              "value": "2026-12-10T12:00:00"
+            }
+          ]
+        }
+      },
+      "response": []
     },
     {
       "name": "6. Crear Reserva Valida",
       "request": {
         "method": "POST",
-        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"usuarioId\": \"usr-01\",\n  \"salaId\": \"sala-01\",\n  \"inicio\": \"2026-12-10T10:00:00\",\n  \"fin\": \"2026-12-10T12:00:00\",\n  \"cantidadAsistentes\": 15,\n  \"motivo\": \"Practica de laboratorio\"\n}"
         },
-        "url": "{{baseUrl}}/api/reservas"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/api/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reservas"
+          ]
+        }
+      },
+      "response": []
     },
     {
       "name": "7. Probar Empalme de Horario (Debe dar 409 Conflict)",
       "request": {
         "method": "POST",
-        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"usuarioId\": \"usr-02\",\n  \"salaId\": \"sala-01\",\n  \"inicio\": \"2026-12-10T11:00:00\",\n  \"fin\": \"2026-12-10T13:00:00\",\n  \"cantidadAsistentes\": 10,\n  \"motivo\": \"Intento empalmado\"\n}"
         },
-        "url": "{{baseUrl}}/api/reservas"
-      }
+        "url": {
+          "raw": "{{baseUrl}}/api/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reservas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "8. Aforo Excendido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuarioId\": \"usr-02\",\n  \"salaId\": \"sala-02\",\n  \"inicio\": \"2026-12-11T10:00:00\",\n  \"fin\": \"2026-12-11T12:00:00\",\n  \"cantidadAsistentes\": 200,\n  \"motivo\": \"Prueba de aforo excedido\"\n}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/reservas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reservas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "9. Confirmar Reserva",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/reservas/323dd57c/confirmar",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reservas",
+            "323dd57c",
+            "confirmar"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10. Cancelar Reserva",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"motivoCancelacion\": \"Cambio de planes\"\n}",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/reservas/323dd57c/cancelar",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reservas",
+            "323dd57c",
+            "cancelar"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
     }
   ]
 }
