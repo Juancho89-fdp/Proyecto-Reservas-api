@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "Reservas API - Proyecto Final MPOO",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "2. Listar Usuarios Precargados",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/usuarios"
+      }
+    },
+    {
+      "name": "3. Registrar Nuevo Usuario",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ana Sofia Martinez\",\n  \"correo\": \"ana.martinez@ingenieria.unam.edu\",\n  \"matricula\": \"320987654\",\n  \"rol\": \"ESTUDIANTE\"\n}"
+        },
+        "url": "{{baseUrl}}/api/usuarios"
+      }
+    },
+    {
+      "name": "4. Listar Salas Precargadas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/salas"
+      }
+    },
+    {
+      "name": "5. Consultar Disponibilidad",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reservas/disponibilidad?salaId=sala-01&inicio=2026-12-10T10:00:00&fin=2026-12-10T12:00:00"
+      }
+    },
+    {
+      "name": "6. Crear Reserva Valida",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuarioId\": \"usr-01\",\n  \"salaId\": \"sala-01\",\n  \"inicio\": \"2026-12-10T10:00:00\",\n  \"fin\": \"2026-12-10T12:00:00\",\n  \"cantidadAsistentes\": 15,\n  \"motivo\": \"Practica de laboratorio\"\n}"
+        },
+        "url": "{{baseUrl}}/api/reservas"
+      }
+    },
+    {
+      "name": "7. Probar Empalme de Horario (Debe dar 409 Conflict)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuarioId\": \"usr-02\",\n  \"salaId\": \"sala-01\",\n  \"inicio\": \"2026-12-10T11:00:00\",\n  \"fin\": \"2026-12-10T13:00:00\",\n  \"cantidadAsistentes\": 10,\n  \"motivo\": \"Intento empalmado\"\n}"
+        },
+        "url": "{{baseUrl}}/api/reservas"
+      }
+    }
+  ]
+}
